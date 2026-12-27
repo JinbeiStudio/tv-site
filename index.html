@@ -384,6 +384,14 @@
     </div>
   </div>
   <div class="card reveal">
+    <h3>Apple TV</h3>
+    <p><span class="en">New, still being tested. Needs a computer on the same network.</span><span class="fr">Nouveau, encore en test. Demande un ordinateur sur le même réseau.</span></p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/apple/jinbei-studio-tvos.ipa">IPA</a>
+      <a class="more" href="#appletv"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
+    </div>
+  </div>
+  <div class="card reveal">
     <h3>LG TV (webOS)</h3>
     <p><span class="en">Needs the TV’s developer mode.</span><span class="fr">Demande le mode développeur de la TV.</span></p>
     <div class="actions">
@@ -478,6 +486,30 @@
     <li>Sur Android TV, Google TV ou une box TV (Xiaomi Mi Box, Nvidia Shield…), installez <b>Downloader</b> et suivez les étapes de la Fire TV ci-dessus : elles utilisent le fichier <b>32 bits</b> (<code>armeabi-v7a.apk</code>).</li>
   </ol>
   <div class="note fr">« Application non installée » ? Essayez l’autre fichier : la plupart des TV et box TV n’acceptent que le 32 bits, même avec une puce 64 bits, et certains téléphones récents seulement le 64 bits.</div></div>
+</details>
+
+<details class="acc" id="appletv">
+  <summary>Apple TV</summary>
+  <div class="body"><ol class="en">
+    <li>You need an Apple TV with <b>tvOS 17.4 or later</b>, a computer on the same network (a Mac with macOS 15 or later, or Windows 10 or 11), and an Apple ID. Preferably <a href="https://account.apple.com/account" target="_blank" rel="noopener">create one just for this</a> rather than using your own.</li>
+    <li>On the computer, download <a href="https://github.com/bitxeno/atvloadly/releases/latest" target="_blank" rel="noopener"><b>atvloadly</b></a> (<code>.dmg</code> on a Mac, <code>amd64-setup.exe</code> on most Windows PCs), install it, open it and go to its page.</li>
+    <li>On the Apple TV, open <b>Settings → Remotes and Devices → Remote App and Devices</b> and leave that screen open.</li>
+    <li>In atvloadly, click your Apple TV and enter the code shown on the TV.</li>
+    <li>Sign in with the Apple ID, then type the verification code Apple sends.</li>
+    <li>On the install page, choose <b>Source</b>, paste this address, turn on automatic updates, then install <b>Jinbei Studio</b>: <code class="dl">https://raw.githubusercontent.com/JinbeiStudio/jinbeistudio-tv/apple-feed/tvos.json</code></li>
+    <li>Open <b>Jinbei Studio</b> on the Apple TV.</li>
+  </ol>
+  <div class="note en">With a free Apple ID, the app works for 7 days at a time. atvloadly renews it and installs updates by itself, as long as the computer is on, on the same network. If the app stops opening, open atvloadly and refresh it: nothing is lost. After a tvOS update, pair the Apple TV again.</div>
+  <ol class="fr">
+    <li>Il vous faut une Apple TV sous <b>tvOS 17.4 ou plus récent</b>, un ordinateur sur le même réseau (un Mac sous macOS 15 ou plus récent, ou Windows 10 ou 11) et un identifiant Apple. De préférence, <a href="https://account.apple.com/account" target="_blank" rel="noopener">créez-en un exprès</a> plutôt que d’utiliser le vôtre.</li>
+    <li>Sur l’ordinateur, téléchargez <a href="https://github.com/bitxeno/atvloadly/releases/latest" target="_blank" rel="noopener"><b>atvloadly</b></a> (<code>.dmg</code> sur Mac, <code>amd64-setup.exe</code> sur la plupart des PC Windows), installez-le, ouvrez-le et allez sur sa page.</li>
+    <li>Sur l’Apple TV, ouvrez <b>Réglages → Télécommandes et appareils → Apps télécommande et appareils</b> et laissez cet écran ouvert.</li>
+    <li>Dans atvloadly, cliquez sur votre Apple TV et saisissez le code affiché sur la TV.</li>
+    <li>Connectez-vous avec l’identifiant Apple, puis saisissez le code de vérification envoyé par Apple.</li>
+    <li>Sur la page d’installation, choisissez <b>Source</b>, collez cette adresse, cochez <b>Installer les mises à jour automatiquement</b>, puis installez <b>Jinbei Studio</b> : <code class="dl">https://raw.githubusercontent.com/JinbeiStudio/jinbeistudio-tv/apple-feed/tvos.json</code></li>
+    <li>Ouvrez <b>Jinbei Studio</b> sur l’Apple TV.</li>
+  </ol>
+  <div class="note fr">Avec un identifiant Apple gratuit, l’app fonctionne par périodes de 7 jours. atvloadly la renouvelle et installe les mises à jour tout seul, tant que l’ordinateur est allumé, sur le même réseau. Si l’app ne s’ouvre plus, ouvrez atvloadly et cliquez sur <b>Renouveler</b> : rien n’est perdu. Après une mise à jour de tvOS, associez de nouveau l’Apple TV.</div></div>
 </details>
 
 <details class="acc" id="lg">
