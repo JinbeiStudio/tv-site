@@ -639,12 +639,14 @@
     if (location.hash) try { open(); } catch (e) {}
   })();
 
-  // The buttons already point straight at the newest release's files; the versioned ones (TV packages) are looked up here.
-  fetch('https://api.github.com/repos/JinbeiStudio/jinbeistudio-tv/releases/latest')
+  // Each button takes the newest release that really holds its file: a release's builds arrive over minutes, or hours for the Mac.
+  fetch('https://api.github.com/repos/JinbeiStudio/jinbeistudio-tv/releases?per_page=20')
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (release) {
+    .then(function (releases) {
+      var assets = [];
+      releases.forEach(function (r) { if (/^tvos-v/.test(r.tag_name) && !r.draft) assets = assets.concat(r.assets); });
       document.querySelectorAll('a[data-asset]').forEach(function (a) {
-        var pattern = new RegExp(a.dataset.asset), asset = release.assets.find(function (x) { return pattern.test(x.name); });
+        var pattern = new RegExp(a.dataset.asset), asset = assets.find(function (x) { return pattern.test(x.name); });
         if (asset) a.href = asset.browser_download_url;
       });
     })
