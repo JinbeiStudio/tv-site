@@ -54,19 +54,18 @@
   .tv img { display: block; width: 100%; height: auto; margin: 0; border-radius: clamp(8px, 1.8vw, 18px); }
   .hero .tv { max-width: 1040px; margin: 56px auto 0; transform: perspective(1400px) rotateX(calc((1 - var(--up, 1)) * 24deg)) scale(calc(0.86 + var(--up, 1) * 0.14)); transform-origin: 50% 0; will-change: transform; }
 
-  /* The tour: the TV stays put while the page scrolls, and its screen changes with the words above it. */
-  #tour { background: #000; color: #f5f5f7; padding: 0; height: calc(100vh + var(--n) * 62vh); }
-  .stick { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 76px 22px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 3.4vh, 36px); overflow: hidden; }
-  .says { display: grid; text-align: center; width: 100%; max-width: 860px; }
-  .says > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.45s; }
-  .says > .on { opacity: 1; visibility: visible; transform: none; transition-delay: 0.12s, 0.12s, 0s; }
-  .says p { margin: 0; font-size: clamp(17px, 2.2vw, 21px); color: rgba(245, 245, 247, 0.65); }
-  #tour .tv { width: min(100%, 1080px, calc((100vh - 290px) * 16 / 9)); display: grid; }
-  #tour .tv img { grid-area: 1 / 1; opacity: 0; transform: scale(1.035); transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  #tour .tv .on { opacity: 1; transform: none; }
-  .steps { display: flex; gap: 8px; }
-  .steps i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s ease, background 0.4s ease; }
-  .steps .on { width: 26px; background: #fff; }
+  /* The tour: a gallery that slides sideways and stops at each picture, whatever the swipe's speed. */
+  #tour { background: #000; color: #f5f5f7; padding: 84px 0 76px; overflow: hidden; --w: min(86vw, 1040px, calc((100vh - 300px) * 16 / 9)); }
+  @media (max-width: 700px) { #tour { --w: 86vw; } }
+  .rail { display: flex; gap: clamp(14px, 3vw, 36px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 calc((100% - var(--w)) / 2) 70px; margin-bottom: -40px; }
+  .rail::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 var(--w); margin: 0; scroll-snap-align: center; scroll-snap-stop: always; text-align: center; opacity: 0.35; transition: opacity 0.5s ease; display: flex; flex-direction: column; justify-content: flex-end; }
+  .slide.on { opacity: 1; }
+  .slide p { margin: 0 0 clamp(20px, 3.4vh, 34px); font-size: clamp(17px, 2.2vw, 21px); color: rgba(245, 245, 247, 0.65); }
+  .steps { position: relative; display: flex; justify-content: center; }
+  .steps button { border: 0; background: none; padding: 12px 5px; cursor: pointer; }
+  .steps button::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); transition: width 0.4s ease, background 0.4s ease; }
+  .steps .on::before { width: 28px; background: #fff; }
 
   /* Small moving pictures. */
   .dev { border: 3px solid #d2d2d7; border-radius: 8px; animation: lit 6s ease-in-out infinite; }
@@ -98,8 +97,9 @@
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .dev, .tag, .screen img { animation: none !important; }
-    .hero .tv, .says > div, #tour .tv img { transform: none !important; }
+    .dev, .tag, #tv img { animation: none !important; }
+    .show *, .steps3 button::before { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+    .hero .tv { transform: none !important; }
   }
 
   section { padding: 84px 0; }
@@ -130,17 +130,70 @@
   code { padding: 2px 7px; border-radius: 8px; background: rgba(0, 0, 0, 0.06); font-size: 0.9em; word-break: break-all; }
 
   /* Getting started, in three cards. */
-  #use { background: #fff; }
+  /* An evening played on one TV, by the remote beside it; data-at says which moment. */
+  #use { background: #fff; overflow: hidden; }
+  .show { position: relative; max-width: 860px; margin: 0 auto 44px; padding-right: clamp(38px, 9vw, 96px); }
+  .show .tv { box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28); }
+  .show .screen { aspect-ratio: 16 / 9; background: #000; container-type: inline-size; }
+  .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+  [data-at="0"] .s0, [data-at="1"] .s1, [data-at="2"] .s2 { opacity: 1; }
+  .scene { overflow: hidden; }
+  .show .scene img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  /* A card picked with the remote: the same picture, cut to the card and lifted. Places are the 1920x1080 capture's. */
+  .s0 .lift { clip-path: inset(14.8% calc(84.4% - var(--k) * 15.625%) 49.1% calc(2.08% + var(--k) * 15.625%) round 1% / 1.8%); transform-origin: calc(8.85% + var(--k) * 15.625%) 32.9%; }
+  [data-at="0"] .s0 .wall { animation: dims 0.6s 0.7s ease both; }
+  @keyframes dims { to { filter: brightness(0.6); } }
+  [data-at="0"] .s0 .lift { animation: picked 1.1s calc(0.8s + var(--k) * 1.1s) ease both; }
+  [data-at="0"] .s0 .lift.last { animation: stays 0.5s 3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes picked { 0%, 100% { transform: none; filter: brightness(0.6); } 30%, 75% { transform: scale(1.1); filter: none; } }
+  @keyframes stays { from { filter: brightness(0.6); } to { transform: scale(1.14); } }
+  .s1 b { position: absolute; left: 3.2%; top: 85%; width: 13.6%; height: 8%; border-radius: 99px; box-shadow: 0 0 0 0.35cqw #fff; opacity: 0; }
+  [data-at="1"] .s1 b { animation: ring 0.7s 1.1s ease-out both; }
+  @keyframes ring { 30% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.35); } }
+  .show .s1 .still, .show .s1 .player { opacity: 0; }
+  [data-at="1"] .s1 .still { animation: starts 2.4s 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  [data-at="1"] .s1 .player { animation: lit-up 0.7s 4.1s ease both; }
+  @keyframes starts { from { opacity: 0; transform: scale(1.14); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+  @keyframes lit-up { to { opacity: 1; } }
+  .s2 .all { position: absolute; inset: 0; transform-origin: 30% 100%; }
+  [data-at="2"] .s2 .all { animation: near 1.6s 1.2s cubic-bezier(0.3, 0, 0.1, 1) both; }
+  @keyframes near { to { transform: scale(1.42); } }
+  .s2 .lift { clip-path: inset(66% 52.1% 7.3% 27.05% round 1% / 1.8%); transform-origin: 37.5% 79.4%; }
+  [data-at="2"] .s2 .wall { animation: dims 0.8s 1.3s ease both; }
+  [data-at="2"] .s2 .lift { animation: rises 0.6s 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes rises { to { transform: scale(1.08); } }
+
+  .remote { position: absolute; right: 0; bottom: -18px; width: clamp(54px, 13vw, 124px); aspect-ratio: 124 / 300; border-radius: clamp(16px, 3.4vw, 32px); background: linear-gradient(160deg, #f5f5f7, #b9b9bf); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+  .pad { position: absolute; left: 12%; right: 12%; top: 13%; aspect-ratio: 1; border-radius: 50%; background: #1d1d1f; }
+  .pad i { position: absolute; inset: 27%; border-radius: 50%; background: #3a3a3d; }
+  .pad em { position: absolute; right: 7%; top: 50%; width: 14%; aspect-ratio: 1; margin-top: -7%; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+  .remote > span { position: absolute; width: 30%; aspect-ratio: 1; border-radius: 50%; background: #1d1d1f; top: 53%; left: 14%; }
+  .remote > span + span { left: 56%; } .remote > span + span + span { top: 68%; left: 14%; } .remote > span + span + span + span { left: 56%; }
+  [data-at="0"] .pad em { animation: press 0.6s 1.7s ease-out 2; animation-delay: 1.75s; }
+  [data-at="1"] .pad i { animation: press 0.7s 1s ease-out; }
+  [data-at="2"] .pad em { animation: press 0.7s 1s ease-out; }
+  @keyframes press { 35% { background: #0a84ff; transform: scale(0.86); box-shadow: 0 0 0 7px rgba(10, 132, 255, 0.35); } }
+
+  .first { margin: 44px auto 0; text-align: center; font-size: 15px; color: var(--mute); }
+
+  /* What the player plays, as type: the formats light up one after another. */
+  #formats { background: #000; color: #f5f5f7; text-align: center; border-top: 1px solid #1d1d1f; }
+  .wall-of { margin: 48px 0 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.42em; font-size: clamp(40px, 9.4vw, 108px); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
+  .wall-of span { white-space: nowrap; padding: 0 0.05em 0.06em; color: transparent; background: linear-gradient(100deg, #64d2ff, #0a84ff 35%, #bf5af2 70%, #ff6482); -webkit-background-clip: text; background-clip: text; opacity: 0.16; filter: grayscale(1); transform: scale(0.97); transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 180ms); }
+  .wall-of .has { opacity: 1; filter: none; transform: none; }
+  .lead-of { margin: 40px auto 0; max-width: 620px; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.35; }
+  #formats .fine { margin: 26px 0 0; font-size: 13px; color: rgba(245, 245, 247, 0.5); }
+
+  .steps3 { display: grid; align-items: start; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .steps3 button { font: inherit; color: inherit; text-align: left; border: 0; background: none; padding: 0; cursor: pointer; opacity: 0.45; transition: opacity 0.5s ease; }
+  .steps3 button.on, .steps3 button:hover { opacity: 1; }
+  .steps3 button::before { content: ''; display: block; height: 4px; border-radius: 4px; margin-bottom: 18px; background: linear-gradient(var(--blue), var(--blue)) 0 0 / 0 100% no-repeat #e3e3e8; }
+  .steps3 button.on::before { background-size: 100% 100%; animation: fills 6s linear; }
+  @keyframes fills { from { background-size: 0 100%; } }
+  .steps3 strong { display: block; font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 6px; }
+  .steps3 button > span { display: block; font-size: 17px; line-height: 1.4; color: var(--mute); }
+  @media (max-width: 700px) { .steps3 { grid-template-columns: 1fr; gap: 20px; } .steps3 button::before { margin-bottom: 12px; } }
   #use h2, #features h2 { margin-bottom: 40px; }
-  .go { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .gc { min-height: 300px; border-radius: 28px; padding: 30px 28px; background: var(--light); display: flex; flex-direction: column; }
-  .gc.dark { background: #1d1d1f; color: #f5f5f7; }
-  .gc.blue { background: linear-gradient(160deg, #0a84ff, #5e5ce6); color: #fff; }
-  .gc h3 { font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; margin: 8px 0 12px; }
-  .gc p { margin: 0; font-size: 17px; color: var(--mute); }
-  .gc.dark p { color: rgba(245, 245, 247, 0.72); }
-  .gc.blue p { color: rgba(255, 255, 255, 0.85); }
-  .gc .n { margin-top: auto; font-size: 120px; line-height: 0.8; font-weight: 700; letter-spacing: -0.05em; opacity: 0.12; }
   .credit { margin: 10px auto 0; max-width: 640px; font-size: 13px; }
   .credit a { color: inherit; text-decoration: underline; }
   footer { padding: 36px 22px 52px; text-align: center; color: var(--mute); font-size: 14px; }
@@ -181,21 +234,32 @@
   </div>
 </div>
 
-<section id="tour" style="--n: 3">
-  <div class="stick">
-    <div class="says">
-      <div class="on"><h2><span class="en">Picked for you.</span><span class="fr">Choisi pour vous.</span></h2><p><span class="en">Films and series chosen from what you watch, refreshed every week.</span><span class="fr">Des films et séries choisis d’après ce que vous regardez, renouvelés chaque semaine.</span></p></div>
-      <div><h2><span class="en">Everything about a film. Then Play.</span><span class="fr">Tout sur un film. Puis Lecture.</span></h2><p><span class="en">Ratings, trailer, versions: it’s all there.</span><span class="fr">Notes, bande-annonce, versions : tout est là.</span></p></div>
-      <div><h2><span class="en">Never miss an episode.</span><span class="fr">Ne ratez aucun épisode.</span></h2><p><span class="en">A calendar shows what’s coming, and when.</span><span class="fr">Le calendrier montre ce qui arrive, et quand.</span></p></div>
-    </div>
-    <div class="tv">
-      <img class="on" data-shot="for-you" src="img/for-you-fr.jpg" width="1920" height="1080" alt="" loading="lazy">
-      <img data-shot="film" src="img/film-fr.jpg" width="1920" height="1080" alt="" loading="lazy">
-      <img data-shot="calendar" src="img/calendar-fr.jpg" width="1920" height="1080" alt="" loading="lazy">
-    </div>
-    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+<section id="tour">
+  <div class="rail" tabindex="0">
+    <figure class="slide on">
+      <h2><span class="en">Picked for you.</span><span class="fr">Choisi pour vous.</span></h2><p><span class="en">Films and series chosen from what you watch, refreshed every week.</span><span class="fr">Des films et séries choisis d’après ce que vous regardez, renouvelés chaque semaine.</span></p>
+      <div class="tv"><img data-shot="for-you" src="img/for-you-fr.jpg" width="1920" height="1080" alt="" loading="lazy"></div>
+    </figure>
+    <figure class="slide">
+      <h2><span class="en">Everything about a film. Then Play.</span><span class="fr">Tout sur un film. Puis Lecture.</span></h2><p><span class="en">Ratings, trailer, versions: it’s all there.</span><span class="fr">Notes, bande-annonce, versions : tout est là.</span></p>
+      <div class="tv"><img data-shot="film" src="img/film-fr.jpg" width="1920" height="1080" alt="" loading="lazy"></div>
+    </figure>
+    <figure class="slide">
+      <h2><span class="en">Never miss an episode.</span><span class="fr">Ne ratez aucun épisode.</span></h2><p><span class="en">A calendar shows what’s coming, and when.</span><span class="fr">Le calendrier montre ce qui arrive, et quand.</span></p>
+      <div class="tv"><img data-shot="calendar" src="img/calendar-fr.jpg" width="1920" height="1080" alt="" loading="lazy"></div>
+    </figure>
   </div>
+  <div class="steps"><button type="button" class="on" aria-label="Choisi pour vous"></button><button type="button" aria-label="Un film"></button><button type="button" aria-label="Calendrier"></button></div>
 </section>
+
+<section id="formats">
+  <div class="wrap">
+    <h2 class="reveal"><span class="en">Cinema quality. At home.</span><span class="fr">La qualité cinéma. Chez vous.</span></h2>
+    <p class="wall-of"><span>4K</span> <span>Dolby Vision</span> <span>HDR10+</span> <span>HDR10</span> <span>HLG</span> <span>Dolby Atmos</span> <span>Dolby TrueHD</span> <span>DTS-HD</span></p>
+    <p class="lead-of"><span class="en">The picture and sound of the cinema, straight from the app.</span><span class="fr">L’image et le son du cinéma, directement dans l’application.</span></p>
+    <p class="fine"><span class="en">Depends on the film, your device, your TV and your speakers.</span><span class="fr">Selon le film, votre appareil, votre TV et vos enceintes.</span></p>
+  </div>
+</section></section>
 
 <section id="features">
   <div class="wrap">
@@ -392,12 +456,21 @@
 
 <section id="use">
   <div class="wrap">
-    <h2 class="reveal"><span class="en">Three steps, and it’s yours.</span><span class="fr">Trois étapes, et c’est à vous.</span></h2>
-    <div class="go">
-      <div class="gc blue reveal"><h3><span class="en">Sign in.</span><span class="fr">Connectez-vous.</span></h3><p><span class="en">Type the address Julien gave you, choose your name, then enter your PIN.</span><span class="fr">Saisissez l’adresse donnée par Julien, choisissez votre nom, puis entrez votre code PIN.</span></p><div class="n">1</div></div>
-      <div class="gc dark reveal"><h3><span class="en">Press Play.</span><span class="fr">Appuyez sur Lecture.</span></h3><p><span class="en">Choose a film or an episode. Continue watching brings you back where you stopped.</span><span class="fr">Choisissez un film ou un épisode. « Continuer » vous ramène là où vous étiez.</span></p><div class="n">2</div></div>
-      <div class="gc  reveal"><h3><span class="en">Find your way.</span><span class="fr">Repérez-vous.</span></h3><p><span class="en">Left opens the menu. Back goes back. In the player, the buttons change audio and subtitles.</span><span class="fr">Gauche ouvre le menu. Retour revient en arrière. Dans le lecteur, les boutons changent l’audio et les sous-titres.</span></p><div class="n">3</div></div>
+    <h2 class="reveal"><span class="en">What are we watching tonight?</span><span class="fr">Ce soir, on regarde quoi ?</span></h2>
+    <div class="show" data-at="0">
+      <div class="tv" aria-hidden="true"><div class="screen">
+        <div class="scene s0"><img class="wall" data-shot="discover" src="img/discover-fr.jpg" width="1920" height="1080" alt="" loading="lazy"><img class="lift" data-shot="discover" src="img/discover-fr.jpg" width="1920" height="1080" alt="" loading="lazy" style="--k: 0"><img class="lift" data-shot="discover" src="img/discover-fr.jpg" width="1920" height="1080" alt="" loading="lazy" style="--k: 1"><img class="lift last" data-shot="discover" src="img/discover-fr.jpg" width="1920" height="1080" alt="" loading="lazy" style="--k: 2"></div>
+        <div class="scene s1"><img data-shot="film" src="img/film-fr.jpg" width="1920" height="1080" alt="" loading="lazy"><b></b><img class="still" src="img/still.jpg" width="1920" height="1080" alt="" loading="lazy"><img class="player" data-shot="player" src="img/player-fr.jpg" width="1920" height="1080" alt="" loading="lazy"></div>
+        <div class="scene s2"><div class="all"><img class="wall" data-shot="home" src="img/home-fr.jpg" width="1920" height="1080" alt="" loading="lazy"><img class="lift" data-shot="home" src="img/home-fr.jpg" width="1920" height="1080" alt="" loading="lazy"></div></div>
+      </div></div>
+      <div class="remote" aria-hidden="true"><div class="pad"><i></i><em></em></div><span></span><span></span><span></span><span></span></div>
     </div>
+    <div class="steps3">
+      <button type="button" class="on"><strong><span class="en">Be tempted.</span><span class="fr">Laissez-vous tenter.</span></strong><span class="en">Films, series, anime: something for every evening.</span><span class="fr">Films, séries, animes : il y en a pour tous les soirs.</span></button>
+      <button type="button"><strong><span class="en">Press Play.</span><span class="fr">Appuyez sur Lecture.</span></strong><span class="en">The lights go down, the film starts. Nothing else to do.</span><span class="fr">On baisse la lumière, le film démarre. Rien d’autre à faire.</span></button>
+      <button type="button"><strong><span class="en">Pick up where you left off.</span><span class="fr">Reprenez où vous étiez.</span></strong><span class="en">Every film and episode waits for you, on all your screens.</span><span class="fr">Chaque film, chaque épisode vous attend, sur tous vos écrans.</span></button>
+    </div>
+    <p class="first"><span class="en">First time? Type the address Julien gave you, choose your name, then enter your PIN.</span><span class="fr">Première fois ? Saisissez l’adresse donnée par Julien, choisissez votre nom, puis entrez votre code PIN.</span></p>
   </div>
 </section>
 
@@ -452,28 +525,76 @@
     items.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(e); });
   })();
 
-  // The hero's TV stands up, and the tour's screen changes, with the scroll.
+  // The hero's TV stands up with the scroll.
   (function () {
-    var hero = document.getElementById('tv'), tour = document.getElementById('tour'), at = 0, asked = false;
-    var sets = ['.says > div', '.tv img', '.steps i'].map(function (q) { return tour.querySelectorAll(q); });
-    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    var hero = document.getElementById('tv'), asked = false;
     function draw() {
       asked = false;
       var h = window.innerHeight, top = hero.offsetTop + hero.parentElement.offsetTop;
-      var up = clamp((h * 0.25 + window.scrollY) / Math.max(1, top - h * 0.12));
+      var up = Math.max(0, Math.min(1, (h * 0.25 + window.scrollY) / Math.max(1, top - h * 0.12)));
       hero.style.setProperty('--up', up.toFixed(3));
       // The menu opens once the TV stands, and rests when it is out of sight.
       hero.classList.toggle('up', up > 0.8 && hero.getBoundingClientRect().bottom > 0);
-      var r = tour.getBoundingClientRect(), n = sets[0].length;
-      var now = Math.min(n - 1, Math.floor(clamp(-r.top / (r.height - h)) * n));
-      if (now === at) return;
-      at = now;
-      sets.forEach(function (set) { set.forEach(function (e, i) { e.classList.toggle('on', i === now); }); });
     }
     function ask() { if (!asked) { asked = true; requestAnimationFrame(draw); } }
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     draw();
+  })();
+
+  // The tour moves on by itself until someone takes over.
+  (function () {
+    var rail = document.querySelector('.rail'), slides = [].slice.call(rail.children), dots = document.querySelectorAll('.steps button');
+    var at = 0, seen = false, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i) {
+      var s = slides[i];
+      rail.scrollTo({ left: s.offsetLeft - rail.offsetLeft - (rail.clientWidth - s.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    }
+    function mark() {
+      var step = slides[1].offsetLeft - slides[0].offsetLeft, now = Math.max(0, Math.min(slides.length - 1, Math.round(rail.scrollLeft / step)));
+      if (now === at) return;
+      at = now;
+      [slides, dots].forEach(function (set) { set.forEach(function (e, i) { e.classList.toggle('on', i === now); }); });
+    }
+    var timer = still ? 0 : setInterval(function () { if (seen && !document.hidden) go((at + 1) % slides.length); }, 6000);
+    function stop() { clearInterval(timer); }
+    rail.addEventListener('scroll', mark, { passive: true });
+    rail.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (n) { rail.addEventListener(n, stop, { passive: true }); });
+    dots.forEach(function (d, i) { d.onclick = function () { stop(); go(i); }; });
+    slides.forEach(function (s, i) { s.addEventListener('click', function () { if (i !== at) go(i); }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }, { threshold: 0.5 }).observe(rail);
+  })();
+
+  // The formats light up once in view.
+  (function () {
+    var wall = document.querySelector('.wall-of'), words = wall.querySelectorAll('span');
+    words.forEach(function (w, i) { w.style.setProperty('--i', i); });
+    function light() { words.forEach(function (w) { w.classList.add('has'); }); }
+    if (!('IntersectionObserver' in window)) return light();
+    var watch = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { light(); watch.disconnect(); } }, { threshold: 0.4 });
+    watch.observe(wall);
+  })();
+
+  // The evening's moments follow one another while they are on screen; a click plays one again.
+  (function () {
+    var show = document.querySelector('.show'), steps = document.querySelectorAll('.steps3 button'), timer = 0, at = 0;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function play(i) {
+      at = i;
+      // Cleared and read back, so the same step starts over.
+      show.removeAttribute('data-at');
+      steps.forEach(function (b) { b.classList.remove('on'); });
+      void show.offsetWidth;
+      show.setAttribute('data-at', i);
+      steps[i].classList.add('on');
+      clearTimeout(timer);
+      if (!still) timer = setTimeout(function () { play((at + 1) % steps.length); }, 6000);
+    }
+    steps.forEach(function (b, i) { b.onclick = function () { play(i); }; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) play(at); else clearTimeout(timer);
+    }, { threshold: 0.4 }).observe(show);
   })();
 
   // One device at a time: the one in the address, else this one.
