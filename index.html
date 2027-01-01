@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jinbei Studio</title>
-<meta name="description" content="Download Jinbei Studio for your TV, computer or phone, and how to install it.">
+<meta name="description" content="Vos films et séries, sur tous vos écrans. Téléchargez Jinbei Studio pour votre TV, ordinateur ou téléphone.">
+<meta property="og:title" content="Jinbei Studio">
+<meta property="og:description" content="Vos films et séries. Sur tous vos écrans.">
+<meta property="og:image" content="https://tv.jinbeistudio.com/img/home-fr.jpg">
 <link rel="icon" href="logo.png">
 <style>
   :root { --light: #f5f5f7; --ink: #1d1d1f; --mute: #6e6e73; --blue: #0071e3; --link: #0066cc; }
@@ -19,6 +22,8 @@
   /* The bar: translucent, with the product's name and one blue button, as product pages often do. */
   .bar { position: sticky; top: 0; z-index: 10; height: 52px; background: rgba(22, 22, 23, 0.8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); color: #f5f5f7; }
   .bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .bar .name, .bar .pill { white-space: nowrap; }
+  @media (max-width: 420px) { .bar .name { font-size: 15px !important; } .bar nav { gap: 10px !important; } }
   .bar .name { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #f5f5f7; }
   .bar .name img { width: 26px; height: 26px; object-fit: contain; }
   .bar nav { display: flex; align-items: center; gap: 22px; font-size: 13px; }
@@ -44,157 +49,98 @@
   .arrow::after { content: " ›"; }
 
 
-  /* The app on a TV, drawn in CSS: a hero, a side bar and a row of cards that take focus one after another. */
-  .tv { position: relative; max-width: 940px; margin: 56px auto 0; border-radius: 26px; padding: 10px; background: linear-gradient(180deg, #2a2a2d, #111); box-shadow: 0 60px 120px rgba(10, 132, 255, 0.28), 0 30px 60px rgba(0, 0, 0, 0.6); }
-  .tv .screen { container-type: size; position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0b0b10; text-align: left; }
-  .tv .page { position: absolute; left: 0; right: 0; top: 0; animation: scrollpage 22s ease-in-out infinite alternate; }
-  .tv .hero2 { position: relative; height: 100cqh; }
-  .tv .art { position: absolute; inset: -10% -5% 0; background:
-      radial-gradient(45% 60% at 28% 40%, rgba(10, 132, 255, 0.85), transparent 70%),
-      radial-gradient(40% 55% at 74% 30%, rgba(191, 90, 242, 0.7), transparent 70%),
-      radial-gradient(45% 45% at 60% 95%, rgba(255, 159, 10, 0.5), transparent 70%);
-    animation: drift 14s ease-in-out infinite alternate; filter: blur(6px); }
-  .tv .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), transparent 62%), linear-gradient(0deg, #0b0b10 4%, transparent 55%); }
-  .tv .info { position: absolute; left: 6%; bottom: 20%; width: 56%; }
-  .tv .info small { display: block; font-size: clamp(8px, 1.2cqw, 13px); color: rgba(255, 255, 255, 0.75); margin-bottom: 6px; }
-  .tv .info strong { display: block; font-size: clamp(20px, 4.8cqw, 50px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 10px; }
-  .tv .info em { display: block; height: 5px; width: 80%; border-radius: 4px; background: rgba(255, 255, 255, 0.3); margin: 5px 0; }
-  .tv .info em + em { width: 58%; }
-  .tv .info b { display: inline-block; margin-top: 10px; padding: 6px 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #000; font-size: clamp(8px, 1.3cqw, 14px); font-weight: 600; }
-  .tv .dots { position: absolute; left: 6%; bottom: 9%; display: flex; gap: 6px; }
-  .tv .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
-  .tv .dots i:first-child { background: #fff; }
-  .tv h4 { position: relative; z-index: 2; margin: 0 0 1.8cqw 6%; font-size: clamp(11px, 1.9cqw, 20px); font-weight: 600; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92); }
-  .tv .rowl { display: flex; gap: 1.6%; padding: 0 0 0 6%; margin-bottom: 5%; }
-  .tv .rowl .c { flex: 0 0 29%; aspect-ratio: 16 / 9; border-radius: 12px; position: relative; overflow: hidden; animation: focus 12s ease-in-out infinite; }
-  .tv .rowl .c::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent 60%); }
-  .tv .rowl .c b { position: absolute; left: 7%; bottom: 20%; z-index: 1; font-size: clamp(7px, 1.35cqw, 15px); font-weight: 700; line-height: 1.1; }
-  .tv .rowl .c u { position: absolute; left: 7%; bottom: 8%; z-index: 1; font-size: clamp(6px, 1cqw, 11px); text-decoration: none; color: rgba(255, 255, 255, 0.7); }
-  .tv .rowp { display: flex; gap: 1.6%; padding: 0 0 0 6%; margin-bottom: 6%; }
-  .tv .rowp .c { flex: 0 0 13%; aspect-ratio: 2 / 3; border-radius: 10px; animation: focus 12s ease-in-out infinite; }
-  .tv .c:nth-child(1) { background: linear-gradient(135deg, #3a7d44, #b7d36b); animation-delay: 0s; }
-  .tv .c:nth-child(2) { background: linear-gradient(135deg, #34c8ff, #0a3d91); animation-delay: 2s; }
-  .tv .c:nth-child(3) { background: linear-gradient(135deg, #ff9f0a, #7a1f3a); animation-delay: 4s; }
-  .tv .c:nth-child(4) { background: linear-gradient(135deg, #6a4cff, #1d1d6b); animation-delay: 6s; }
-  .tv .c:nth-child(5) { background: linear-gradient(135deg, #ff375f, #5a0f3c); animation-delay: 8s; }
-  .tv .c:nth-child(6) { background: linear-gradient(135deg, #30d158, #0a6b6b); animation-delay: 10s; }
-  .tv .menu { position: absolute; z-index: 3; left: 1.6cqw; top: 2.4cqh; bottom: 2.4cqh; width: 19cqw; padding: 1.4cqw 1cqw; border-radius: 2.2cqw; background: rgba(14, 14, 18, 0.86); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 20px 50px rgba(0, 0, 0, 0.5); transform: translateX(-120%); animation: menu 22s ease-in-out infinite; }
-  .tv .menu .who { display: flex; align-items: center; gap: 0.8cqw; font-size: 1.15cqw; font-weight: 600; margin-bottom: 1.4cqh; }
-  .tv .menu .who i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: linear-gradient(135deg, #34c8ff, #0a3d91); }
-  .tv .menu .who span { margin-left: auto; font-weight: 400; color: rgba(255, 255, 255, 0.55); font-size: 0.95cqw; }
-  .tv .menu li { list-style: none; display: flex; align-items: center; gap: 0.9cqw; padding: 0.95cqh 1cqw; border-radius: 999px; font-size: 1.15cqw; color: rgba(255, 255, 255, 0.88); }
-  .tv .menu li::before { content: ""; width: 1.5cqw; height: 1.5cqw; flex: none; background: currentColor; opacity: 0.85; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-  .tv .menu li.on { background: #fff; color: #000; font-weight: 600; }
-  .tv .menu ul { margin: 0; padding: 0; }
-  @keyframes menu { 0%, 6% { transform: translateX(-120%); } 11%, 21% { transform: translateX(0); } 26%, 100% { transform: translateX(-120%); } }
-  @keyframes scrollpage { 0%, 14% { transform: translateY(0); } 58%, 100% { transform: translateY(-72cqh); } }
-  .tv::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -22px; height: 22px; background: linear-gradient(180deg, #1a1a1c, transparent); border-radius: 0 0 20px 20px; }
-  @keyframes drift { from { transform: translate(-3%, -2%) scale(1); } to { transform: translate(4%, 3%) scale(1.12); } }
-  @keyframes focus { 0%, 100% { transform: none; outline: 0 solid transparent; } 3%, 14% { transform: translateY(-3%) scale(1.07); outline: 3px solid rgba(255, 255, 255, 0.95); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55); } 17% { transform: none; outline: 0 solid transparent; } }
-  @keyframes title { 0%, 100% { opacity: 1; } 48%, 52% { opacity: 0.55; } }
+  /* The app on a TV: it leans back, then stands up as the page scrolls (--up goes from 0 to 1). */
+  .tv { position: relative; border-radius: clamp(12px, 2.4vw, 26px); padding: clamp(5px, 0.9vw, 10px); background: linear-gradient(180deg, #2a2a2d, #111); box-shadow: 0 40px 110px rgba(10, 132, 255, 0.28), 0 30px 60px rgba(0, 0, 0, 0.6); }
+  .tv img { display: block; width: 100%; height: auto; margin: 0; border-radius: clamp(8px, 1.8vw, 18px); }
+  .hero .tv { max-width: 1040px; margin: 56px auto 0; transform: perspective(1400px) rotateX(calc((1 - var(--up, 1)) * 24deg)) scale(calc(0.86 + var(--up, 1) * 0.14)); transform-origin: 50% 0; will-change: transform; }
 
-  /* Three things it does, each with a small moving picture. */
-  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .feat { background: #fff; border-radius: 28px; padding: 28px; text-align: center; }
-  .feat .pic { height: 120px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
-  .feat h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }
-  .feat p { margin: 0; color: var(--mute); }
+  /* The tour: the TV stays put while the page scrolls, and its screen changes with the words above it. */
+  #tour { background: #000; color: #f5f5f7; padding: 0; height: calc(100vh + var(--n) * 62vh); }
+  .stick { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 76px 22px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 3.4vh, 36px); overflow: hidden; }
+  .says { display: grid; text-align: center; width: 100%; max-width: 860px; }
+  .says > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.45s; }
+  .says > .on { opacity: 1; visibility: visible; transform: none; transition-delay: 0.12s, 0.12s, 0s; }
+  .says p { margin: 0; font-size: clamp(17px, 2.2vw, 21px); color: rgba(245, 245, 247, 0.65); }
+  #tour .tv { width: min(100%, 1080px, calc((100vh - 290px) * 16 / 9)); display: grid; }
+  #tour .tv img { grid-area: 1 / 1; opacity: 0; transform: scale(1.035); transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #tour .tv .on { opacity: 1; transform: none; }
+  .steps { display: flex; gap: 8px; }
+  .steps i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s ease, background 0.4s ease; }
+  .steps .on { width: 26px; background: #fff; }
+
+  /* Small moving pictures. */
   .dev { border: 3px solid #d2d2d7; border-radius: 8px; animation: lit 6s ease-in-out infinite; }
   .dev.tvd { width: 74px; height: 46px; } .dev.lap { width: 62px; height: 40px; animation-delay: 2s; } .dev.pho { width: 26px; height: 50px; border-radius: 7px; animation-delay: 4s; }
   @keyframes lit { 0%, 100% { border-color: #d2d2d7; box-shadow: none; } 12%, 30% { border-color: var(--blue); box-shadow: 0 0 22px rgba(0, 113, 227, 0.55); } 45% { border-color: #d2d2d7; box-shadow: none; } }
   .chip { padding: 8px 16px; border-radius: 999px; background: var(--light); font-weight: 600; font-size: 15px; animation: chip 6s ease-in-out infinite; }
   .chip:nth-child(2) { animation-delay: 2s; } .chip:nth-child(3) { animation-delay: 4s; }
   @keyframes chip { 0%, 100% { background: var(--light); color: var(--ink); } 12%, 30% { background: var(--blue); color: #fff; transform: scale(1.08); } 45% { background: var(--light); color: var(--ink); transform: none; } }
-  .bar2 { width: 72%; height: 8px; border-radius: 6px; background: #e5e5ea; overflow: hidden; }
-  .bar2 i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 6px; animation: fill 5s ease-in-out infinite; }
-  @keyframes fill { 0% { width: 6%; } 70%, 100% { width: 62%; } }
-
-  .shot { margin: 0 auto; max-width: 1080px; padding: 0 22px; }
-  .shot figure { margin: 0; border-radius: 28px; overflow: hidden; background: #000; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.25); }
-  .shot img { display: block; width: 100%; height: auto; }
-  .shot figcaption { padding: 14px 22px; background: #fff; color: var(--mute); font-size: 15px; text-align: center; }
-
   /* The features, one big idea per tile, each with a small moving picture. */
   #features { background: #fff; }
-  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-  .fc { background: var(--light); border-radius: 28px; padding: 30px 28px 32px; overflow: hidden; }
-  .fc .fv { height: 132px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .fc h3 { margin: 0 0 8px; font-size: 28px; line-height: 1.1; letter-spacing: -0.025em; }
-  .fc p { margin: 0; font-size: 18px; color: var(--mute); }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .fc { background: var(--light); border-radius: 28px; padding: 26px 22px 30px; text-align: center; overflow: hidden; }
+  .fc .fv { height: 84px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .fc h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.1; letter-spacing: -0.025em; }
+  .fc p { margin: 0; font-size: 17px; color: var(--mute); }
   .fc .tag { padding: 7px 14px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; animation: chip 8s ease-in-out infinite; }
   .fc .tag:nth-child(2) { animation-delay: 1.5s; } .fc .tag:nth-child(3) { animation-delay: 3s; } .fc .tag:nth-child(4) { animation-delay: 4.5s; }
-  .cal { display: grid; grid-template-columns: repeat(7, 22px); gap: 5px; }
-  .cal i { width: 22px; height: 22px; border-radius: 7px; background: #fff; }
-  .cal i.hot { background: var(--blue); animation: pulse 3s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); box-shadow: 0 0 16px rgba(0, 113, 227, 0.6); } }
-  .duo { display: flex; } .duo i { width: 58px; height: 58px; border-radius: 50%; border: 4px solid var(--light); animation: pulse 3.4s ease-in-out infinite; }
-  .duo i:nth-child(1) { background: linear-gradient(135deg, #34c8ff, #0a3d91); } .duo i:nth-child(2) { background: linear-gradient(135deg, #ff9f0a, #ff375f); margin-left: -14px; animation-delay: 1.7s; }
-  .dpad { position: relative; width: 104px; height: 104px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
-  .dpad::before { content: ""; position: absolute; inset: 36px; border-radius: 50%; background: var(--blue); animation: pulse 3s ease-in-out infinite; }
 
-  #catalog { background: #000; color: #f5f5f7; }
-  #catalog .sub { color: rgba(245, 245, 247, 0.65); }
-  .cshot { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-  .cshot figure { margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 90px rgba(10, 132, 255, 0.22); }
-  .cshot img { display: block; width: 100%; height: auto; }
-  .notes { max-width: 1080px; margin: 28px auto 0; padding: 0 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
-  .notes h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; }
-  .notes p { margin: 0; color: rgba(245, 245, 247, 0.65); font-size: 16px; }
-
+  /* The app's menu slides in over the home, then away: the same picture twice, its panel alone and the dimmed page behind. */
+  .screen { position: relative; overflow: hidden; border-radius: clamp(8px, 1.8vw, 18px); }
+  .screen .shade, .screen .menu { position: absolute; inset: 0; opacity: 0; }
+  .screen .menu { border-radius: 0; clip-path: inset(5.8% 80.4% 5.9% 1.85% round 2.1%); }
+  .js .up .shade { animation: shade 9s ease-in-out 1.2s infinite; }
+  .js .up .menu { animation: menu 9s cubic-bezier(0.3, 0.9, 0.3, 1) 1.2s infinite; }
+  @keyframes shade { 0%, 18% { opacity: 0; } 24%, 60% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes menu { 0%, 15% { opacity: 1; transform: translateX(-21%); } 23%, 60% { opacity: 1; transform: none; } 68%, 100% { opacity: 1; transform: translateX(-21%); } }
   /* Things settle into place as they scroll into view. */
   .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .tv *, .dev, .chip, .bar2 i { animation: none !important; }
+    .dev, .tag, .screen img { animation: none !important; }
+    .hero .tv, .says > div, #tour .tv img { transform: none !important; }
   }
 
   section { padding: 84px 0; }
+  h1, h2, .sub { text-wrap: balance; }
   h2 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; margin: 0 0 8px; text-align: center; }
   .sub { text-align: center; color: var(--mute); font-size: clamp(17px, 2.2vw, 21px); margin: 0 0 44px; }
 
-  /* Tiles: big white rounded cards, a name, a line, a blue button and a quiet link. */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .card { background: #fff; border-radius: 28px; padding: 30px 28px 26px; display: flex; flex-direction: column; min-height: 230px; }
-  .card h3 { margin: 0 0 4px; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
-  .card p { margin: 0; color: var(--mute); font-size: 17px; }
-  .actions { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  /* One device at a time: its download and its steps. */
+  .picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 24px; }
+  .picker a { padding: 10px 19px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 500; transition: background 0.25s ease, color 0.25s ease; }
+  .picker a:hover { text-decoration: none; background: #e8e8ed; }
+  .picker a.on { background: var(--ink); color: #fff; }
+  .dev-panel { background: #fff; border-radius: 28px; padding: 32px clamp(22px, 4vw, 44px) 34px; margin: 0 auto 18px; max-width: 860px; scroll-margin-top: 150px; }
+  .js .dev-panel { display: none; }
+  .js .dev-panel.on { display: block; animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  .dev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; padding-bottom: 20px; border-bottom: 1px solid #e5e5ea; }
+  .dev-head h3 { margin: 0 0 2px; font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; }
+  .dev-head p { margin: 0; color: var(--mute); }
+  .body ol { margin: 14px 0 0; padding-left: 22px; }
+  .body li { margin: 10px 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
   .btn { display: inline-block; padding: 9px 20px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #fff; background: var(--blue); }
   .btn:hover { background: #0077ed; text-decoration: none; }
   .btn.ghost { background: rgba(0, 113, 227, 0.1); color: var(--blue); }
   .btn.ghost:hover { background: rgba(0, 113, 227, 0.18); }
-  .more { font-size: 15px; }
-  .more::after { content: " ›"; }
-
-  #install { background: #fff; }
-  .acc { border-radius: 24px; background: var(--light); margin: 0 0 12px; padding: 4px 26px; }
-  .acc summary { cursor: pointer; padding: 18px 0; font-size: 21px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-  .acc summary::-webkit-details-marker { display: none; }
-  .acc summary::after { content: "+"; color: var(--mute); font-size: 26px; font-weight: 300; }
-  .acc[open] summary::after { content: "–"; }
-  .acc .body { padding: 0 0 20px; }
-  .acc ol { margin: 4px 0 0; padding-left: 22px; }
-  .acc li { margin: 10px 0; }
   .note { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: rgba(0, 0, 0, 0.05); color: var(--mute); font-size: 15px; }
   code { padding: 2px 7px; border-radius: 8px; background: rgba(0, 0, 0, 0.06); font-size: 0.9em; word-break: break-all; }
 
-  /* Getting started: a row of tall cards that scrolls sideways, one idea on each. */
-  .gal { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(22px, calc((100vw - 1080px) / 2)) 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .gal::-webkit-scrollbar { display: none; }
-  .gc { flex: 0 0 min(80vw, 340px); height: 420px; scroll-snap-align: center; border-radius: 28px; padding: 30px 28px; background: #fff; display: flex; flex-direction: column; }
+  /* Getting started, in three cards. */
+  #use { background: #fff; }
+  #use h2, #features h2 { margin-bottom: 40px; }
+  .go { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .gc { min-height: 300px; border-radius: 28px; padding: 30px 28px; background: var(--light); display: flex; flex-direction: column; }
   .gc.dark { background: #1d1d1f; color: #f5f5f7; }
   .gc.blue { background: linear-gradient(160deg, #0a84ff, #5e5ce6); color: #fff; }
-  .gc small { font-size: 14px; font-weight: 600; color: var(--mute); letter-spacing: 0; }
-  .gc.dark small { color: rgba(245, 245, 247, 0.6); }
-  .gc.blue small { color: rgba(255, 255, 255, 0.75); }
   .gc h3 { font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; margin: 8px 0 12px; }
   .gc p { margin: 0; font-size: 17px; color: var(--mute); }
   .gc.dark p { color: rgba(245, 245, 247, 0.72); }
   .gc.blue p { color: rgba(255, 255, 255, 0.85); }
   .gc .n { margin-top: auto; font-size: 120px; line-height: 0.8; font-weight: 700; letter-spacing: -0.05em; opacity: 0.12; }
-  .gal-nav { display: flex; justify-content: flex-end; gap: 10px; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-  .gal-nav button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.08); color: var(--ink); font-size: 20px; cursor: pointer; }
-  .gal-nav button:hover { background: rgba(0, 0, 0, 0.14); }
   .credit { margin: 10px auto 0; max-width: 640px; font-size: 13px; }
   .credit a { color: inherit; text-decoration: underline; }
   footer { padding: 36px 22px 52px; text-align: center; color: var(--mute); font-size: 14px; }
@@ -205,7 +151,6 @@
   <div class="wrap">
     <div class="name"><img src="logo.png" alt=""><span>Jinbei Studio</span></div>
     <nav>
-      <a class="hide" href="#install"><span class="en">Install</span><span class="fr">Installer</span></a>
       <a class="hide" href="#use"><span class="en">Use</span><span class="fr">Utiliser</span></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-set="en" aria-pressed="false">EN</button>
@@ -219,127 +164,46 @@
 <div class="hero">
   <div class="wrap">
     <img src="logo.png" alt="Jinbei Studio">
-    <h1><span class="en">Your films and series. Every screen.</span><span class="fr">Vos films et séries. Sur tous vos écrans.</span></h1>
+    <h1><span class="en">Your films and series.<br>Every screen.</span><span class="fr">Vos films et séries.<br>Sur tous vos écrans.</span></h1>
     <p><span class="en">The Jinbei Studio app, for your TV, computer and phone.</span><span class="fr">L’application Jinbei Studio, pour votre TV, votre ordinateur et votre téléphone.</span></p>
     <div class="cta">
       <a class="pill" href="#download"><span class="en">Download</span><span class="fr">Télécharger</span></a>
-      <a class="arrow" href="#install"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
+      <a class="arrow" href="#tour"><span class="en">See it</span><span class="fr">La découvrir</span></a>
     </div>
 
-    <div class="tv reveal" aria-hidden="true">
+    <div class="tv" id="tv">
       <div class="screen">
-        <div class="menu"><div class="who"><i></i>Jinbei Studio<span>11:54</span></div><ul>
-          <li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 11l9-8 9 8v10h-6v-6H9v6H3z%27/%3E%3C/svg%3E")' class="on"><span class="en">Home</span><span class="fr">Accueil</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M15.5 8.5l-2 5-5 2 2-5z%27/%3E%3C/svg%3E")'><span class="en">Discover</span><span class="fr">Découvrir</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27M20 20l-4-4%27/%3E%3C/svg%3E")'><span class="en">Search</span><span class="fr">Rechercher</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 4v16M10 4v16M15 5l4 15%27/%3E%3C/svg%3E")'><span class="en">Library</span><span class="fr">Bibliothèque</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%275%27 width=%2718%27 height=%2716%27 rx=%272%27/%3E%3Cpath d=%27M3 10h18M8 3v4M16 3v4%27/%3E%3C/svg%3E")'><span class="en">Calendar</span><span class="fr">Calendrier</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 8v4l3 2%27/%3E%3C/svg%3E")'><span class="en">History</span><span class="fr">Historique</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01%27/%3E%3C/svg%3E")'><span class="en">Playlists</span><span class="fr">Playlists</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%279%27 cy=%278%27 r=%273%27/%3E%3Cpath d=%27M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6%27/%3E%3C/svg%3E")'><span class="en">Watch together</span><span class="fr">Regarder ensemble</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3v12M7 10l5 5 5-5M4 20h16%27/%3E%3C/svg%3E")'><span class="en">Downloads</span><span class="fr">Téléchargements</span></li><li style='--i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%273%27/%3E%3Cpath d=%27M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2%27/%3E%3C/svg%3E")'><span class="en">Settings</span><span class="fr">Réglages</span></li>
-        </ul></div>
-        <div class="page">
-          <div class="hero2">
-            <div class="art"></div><div class="shade"></div>
-            <div class="info">
-              <small><span class="en">Movie · 2014 · Sci-Fi</span><span class="fr">Film · 2014 · Science-fiction</span></small>
-              <strong>Interstellar</strong>
-              <em></em><em></em>
-              <b>▶ <span class="en">Play</span><span class="fr">Lecture</span></b>
-            </div>
-            <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <h4><span class="en">Next up</span><span class="fr">Épisode suivant</span></h4>
-          <div class="rowl">
-            <div class="c"><b>Better Call Saul</b><u>S6, E10</u></div>
-            <div class="c"><b>Game of Thrones</b><u>S1, E4</u></div>
-            <div class="c"><b>Breaking Bad</b><u>S5, E14</u></div>
-            <div class="c"><b>Stranger Things</b><u>S4, E7</u></div>
-          </div>
-          <h4><span class="en">New releases</span><span class="fr">Nouveautés</span></h4>
-          <div class="rowp"><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div></div>
-        </div>
+        <img data-shot="home" src="img/home-fr.jpg" width="1920" height="1080" alt="Jinbei Studio">
+        <img class="shade" data-shot="menu" src="img/menu-fr.jpg" width="1920" height="1080" alt="">
+        <img class="menu" data-shot="menu" src="img/menu-fr.jpg" width="1920" height="1080" alt="">
       </div>
     </div>
   </div>
 </div>
 
-<section id="why">
-  <div class="wrap">
-    <h2 class="reveal"><span class="en">Made to be watched.</span><span class="fr">Faite pour être regardée.</span></h2>
-    <p class="sub reveal"><span class="en">Everything in one place, on the screen you like.</span><span class="fr">Tout au même endroit, sur l’écran que vous préférez.</span></p>
-    <div class="feats">
-      <div class="feat reveal">
-        <div class="pic"><span class="dev tvd"></span><span class="dev lap"></span><span class="dev pho"></span></div>
-        <h3><span class="en">Every screen</span><span class="fr">Tous les écrans</span></h3>
-        <p><span class="en">TV, computer, phone: the same library, the same look.</span><span class="fr">TV, ordinateur, téléphone : la même bibliothèque, le même style.</span></p>
-      </div>
-      <div class="feat reveal">
-        <div class="pic"><span class="chip">FR</span><span class="chip">EN</span><span class="chip">ES</span></div>
-        <h3><span class="en">Your languages</span><span class="fr">Vos langues</span></h3>
-        <p><span class="en">Pick the audio and the subtitles you want, in a tap.</span><span class="fr">Choisissez l’audio et les sous-titres, en un geste.</span></p>
-      </div>
-      <div class="feat reveal">
-        <div class="pic"><div class="bar2"><i></i></div></div>
-        <h3><span class="en">Right where you stopped</span><span class="fr">Là où vous vous étiez arrêté</span></h3>
-        <p><span class="en">Start on the TV, finish on your phone.</span><span class="fr">Commencez sur la TV, terminez sur votre téléphone.</span></p>
-      </div>
+<section id="tour" style="--n: 3">
+  <div class="stick">
+    <div class="says">
+      <div class="on"><h2><span class="en">Picked for you.</span><span class="fr">Choisi pour vous.</span></h2><p><span class="en">Films and series chosen from what you watch, refreshed every week.</span><span class="fr">Des films et séries choisis d’après ce que vous regardez, renouvelés chaque semaine.</span></p></div>
+      <div><h2><span class="en">Everything about a film. Then Play.</span><span class="fr">Tout sur un film. Puis Lecture.</span></h2><p><span class="en">Ratings, trailer, versions: it’s all there.</span><span class="fr">Notes, bande-annonce, versions : tout est là.</span></p></div>
+      <div><h2><span class="en">Never miss an episode.</span><span class="fr">Ne ratez aucun épisode.</span></h2><p><span class="en">A calendar shows what’s coming, and when.</span><span class="fr">Le calendrier montre ce qui arrive, et quand.</span></p></div>
     </div>
-  </div>
-</section>
-
-<section id="catalog">
-  <div class="wrap">
-    <h2 class="reveal"><span class="en">Your catalog, always up to date.</span><span class="fr">Votre catalogue, toujours à jour.</span></h2>
-    <p class="sub reveal"><span class="en">Open the app and the next thing to watch is already there.</span><span class="fr">Ouvrez l’app : la prochaine chose à regarder est déjà là.</span></p>
-  </div>
-  <div class="cshot reveal">
-    <figure><img class="en" src="img/catalog.jpg" alt="The home screen with the Next up, Upcoming and New releases rows" loading="lazy"><img class="fr" src="img/catalog-fr.jpg" alt="L’écran d’accueil avec les rangées Épisode suivant, Bientôt disponible et Nouveautés" loading="lazy"></figure>
-  </div>
-  <div class="notes">
-    <div class="reveal"><h3><span class="en">Next up</span><span class="fr">Épisode suivant</span></h3><p><span class="en">The next episode of every series you follow, ready to play.</span><span class="fr">L’épisode suivant de chaque série que vous suivez, prêt à lancer.</span></p></div>
-    <div class="reveal"><h3><span class="en">Upcoming</span><span class="fr">Bientôt disponible</span></h3><p><span class="en">What’s coming and when, so you know what’s next.</span><span class="fr">Ce qui arrive et quand, pour savoir ce qui vient.</span></p></div>
-    <div class="reveal"><h3><span class="en">New releases</span><span class="fr">Nouveautés</span></h3><p><span class="en">New films and series as they arrive, in posters you can browse.</span><span class="fr">Les nouveaux films et séries dès leur arrivée, en affiches à parcourir.</span></p></div>
-  </div>
-</section>
-
-<section id="see">
-  <div class="shot reveal">
-    <figure>
-      <img class="en" src="img/menu.jpg" alt="The app’s menu open over the home screen" loading="lazy"><img class="fr" src="img/menu-fr.jpg" alt="Le menu de l’application ouvert sur l’écran d’accueil" loading="lazy">
-      <figcaption><span class="en">The menu, one tap away: home, search, your library, downloads and more.</span><span class="fr">Le menu, à portée de main : accueil, recherche, bibliothèque, téléchargements et plus.</span></figcaption>
-    </figure>
+    <div class="tv">
+      <img class="on" data-shot="for-you" src="img/for-you-fr.jpg" width="1920" height="1080" alt="" loading="lazy">
+      <img data-shot="film" src="img/film-fr.jpg" width="1920" height="1080" alt="" loading="lazy">
+      <img data-shot="calendar" src="img/calendar-fr.jpg" width="1920" height="1080" alt="" loading="lazy">
+    </div>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
 
 <section id="features">
   <div class="wrap">
-    <h2 class="reveal"><span class="en">Everything you’d want.<br>Nothing you wouldn’t.</span><span class="fr">Tout ce que vous voulez.<br>Rien de superflu.</span></h2>
-    <p class="sub reveal"><span class="en">A simple, beautiful way to find something and press play.</span><span class="fr">Une façon simple et belle de trouver quoi regarder et lancer la lecture.</span></p>
+    <h2 class="reveal"><span class="en">Made to be watched.</span><span class="fr">Faite pour être regardée.</span></h2>
     <div class="fgrid">
-      <div class="fc reveal">
-        <div class="fv"><span class="tag">4K</span><span class="tag">HDR</span><span class="tag">Atmos</span><span class="tag">Blu-ray Remux</span></div>
-        <h3><span class="en">Always the best version.</span><span class="fr">Toujours la meilleure version.</span></h3>
-        <p><span class="en">It picks the best quality for your screen and names it in plain words. Not convinced? Choose another version in one tap.</span><span class="fr">Elle choisit la meilleure qualité pour votre écran et la nomme en mots simples. Pas convaincu ? Choisissez une autre version en un geste.</span></p>
-      </div>
-      <div class="fc reveal">
-        <div class="fv"><span class="tag"><span class="en">Trending</span><span class="fr">Tendances</span></span><span class="tag"><span class="en">New releases</span><span class="fr">Nouveautés</span></span><span class="tag"><span class="en">Popular</span><span class="fr">Populaires</span></span><span class="tag"><span class="en">Next up</span><span class="fr">Épisode suivant</span></span></div>
-        <h3><span class="en">Catalogs that follow you.</span><span class="fr">Des catalogues qui vous suivent.</span></h3>
-        <p><span class="en">Rows for what’s popular, what’s new and what comes next in your series, so there’s always something to watch.</span><span class="fr">Des rangées pour ce qui est populaire, nouveau, et la suite de vos séries : il y a toujours quelque chose à regarder.</span></p>
-      </div>
-      <div class="fc reveal">
-        <div class="fv"><div class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <h3><span class="en">Never miss an episode.</span><span class="fr">Ne ratez aucun épisode.</span></h3>
-        <p><span class="en">A calendar of what’s coming, and Next up takes you straight to the following episode.</span><span class="fr">Un calendrier de ce qui arrive, et Épisode suivant vous mène directement à la suite.</span></p>
-      </div>
-      <div class="fc reveal">
-        <div class="fv"><div class="duo"><i></i><i></i></div></div>
-        <h3><span class="en">Watch together.</span><span class="fr">Regardez ensemble.</span></h3>
-        <p><span class="en">Start a session and watch in sync with family, wherever they are.</span><span class="fr">Lancez une session et regardez en même temps que votre famille, où qu’elle soit.</span></p>
-      </div>
-      <div class="fc reveal">
-        <div class="fv"><span class="tag">Library</span><span class="tag">Playlists</span><span class="tag">Downloads</span></div>
-        <h3><span class="en">Your library, with you.</span><span class="fr">Votre bibliothèque, avec vous.</span></h3>
-        <p><span class="en">Build playlists, find everything you saved, and download a film before the trip.</span><span class="fr">Créez des playlists, retrouvez tout ce que vous avez gardé, et téléchargez un film avant le voyage.</span></p>
-      </div>
-      <div class="fc reveal">
-        <div class="fv"><div class="dpad"></div></div>
-        <h3><span class="en">Made for the remote.</span><span class="fr">Pensée pour la télécommande.</span></h3>
-        <p><span class="en">Arrows, OK, Back. Or point and click. It feels the same on every screen.</span><span class="fr">Flèches, OK, Retour. Ou pointez et cliquez. C’est pareil sur tous les écrans.</span></p>
-      </div>
+      <div class="fc reveal"><div class="fv"><span class="tag">4K</span><span class="tag">HDR</span><span class="tag">Atmos</span></div><h3><span class="en">The best version.</span><span class="fr">La meilleure version.</span></h3><p><span class="en">Picked by itself for your screen.</span><span class="fr">Choisie toute seule pour votre écran.</span></p></div>
+      <div class="fc reveal"><div class="fv"><span class="tag">FR</span><span class="tag">EN</span><span class="tag">ES</span></div><h3><span class="en">Your languages.</span><span class="fr">Vos langues.</span></h3><p><span class="en">Audio and subtitles, in a tap.</span><span class="fr">Audio et sous-titres, en un geste.</span></p></div>
+      <div class="fc reveal"><div class="fv"><span class="dev tvd"></span><span class="dev lap"></span><span class="dev pho"></span></div><h3><span class="en">Every screen.</span><span class="fr">Tous les écrans.</span></h3><p><span class="en">Start on the TV, finish on your phone.</span><span class="fr">Commencez sur la TV, finissez sur le téléphone.</span></p></div>
     </div>
   </div>
 </section>
@@ -347,100 +211,35 @@
 <section id="download">
   <div class="wrap">
     <h2 class="reveal"><span class="en">Choose your device.</span><span class="fr">Choisissez votre appareil.</span></h2>
-    <p class="sub"><span class="en">Updates arrive by themselves on computers and phones.</span><span class="fr">Les mises à jour arrivent toutes seules sur ordinateur et téléphone.</span></p>
-    <div class="grid">
-  <div class="card reveal">
-    <h3>Mac</h3>
-    <p><span class="en">Macs with an M chip (M1 and newer), or Intel.</span><span class="fr">Mac avec puce M (M1 et plus récent), ou Intel.</span></p>
+    <p class="sub reveal"><span class="en">You only see the steps for yours.</span><span class="fr">Seules les étapes du vôtre s’affichent.</span></p>
+    <div class="picker reveal"><a href="#mac" data-dev="mac">Mac</a><a href="#windows" data-dev="windows">Windows</a><a href="#firetv" data-dev="firetv">Fire TV</a><a href="#android" data-dev="android">Android</a><a href="#appletv" data-dev="appletv">Apple TV</a><a href="#lg" data-dev="lg">LG</a><a href="#samsung" data-dev="samsung">Samsung</a><a href="#linux" data-dev="linux">Linux</a></div>
+<article class="dev-panel" id="mac">
+  <div class="dev-head">
+    <div><h3>Mac</h3><p><span class="en">Macs with an M chip (M1 and newer), or Intel.</span><span class="fr">Mac avec puce M (M1 et plus récent), ou Intel.</span></p></div>
     <div class="actions">
       <a class="btn" data-asset="osx-arm64\.zip$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-osx-arm64.zip">M1 +</a>
       <a class="btn ghost" data-asset="osx-x64\.zip$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-osx-x64.zip">Intel</a>
-      <a class="more" href="#mac"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
     </div>
   </div>
-  <div class="card reveal">
-    <h3>Windows</h3>
-    <p><span class="en">Windows 10 and 11.</span><span class="fr">Windows 10 et 11.</span></p>
-    <div class="actions">
-      <a class="btn" data-asset="win-x64\.exe$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-win-x64.exe"><span class="en">Download</span><span class="fr">Télécharger</span></a>
-      <a class="more" href="#windows"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-  <div class="card reveal">
-    <h3>Fire TV Stick</h3>
-    <p><span class="en">Amazon Fire TV Stick and Fire TV.</span><span class="fr">Amazon Fire TV Stick et Fire TV.</span></p>
-    <div class="actions">
-      <a class="btn" data-asset="android-armeabi-v7a\.apk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-android-armeabi-v7a.apk">APK</a>
-      <a class="more" href="#firetv"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-  <div class="card reveal">
-    <h3>Android</h3>
-    <p><span class="en">Phones and tablets: 64-bit. Android TV and TV boxes: 32-bit.</span><span class="fr">Téléphones et tablettes : 64 bits. Android TV et box TV : 32 bits.</span></p>
-    <div class="actions">
-      <a class="btn" data-asset="android-arm64-v8a\.apk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-android-arm64-v8a.apk"><span class="en">64-bit</span><span class="fr">64 bits</span></a>
-      <a class="btn ghost" data-asset="android-armeabi-v7a\.apk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-android-armeabi-v7a.apk"><span class="en">32-bit</span><span class="fr">32 bits</span></a>
-      <a class="more" href="#android"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-  <div class="card reveal">
-    <h3>Apple TV</h3>
-    <p><span class="en">New, still being tested. Needs a computer on the same network.</span><span class="fr">Nouveau, encore en test. Demande un ordinateur sur le même réseau.</span></p>
-    <div class="actions">
-      <a class="btn" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/apple/jinbei-studio-tvos.ipa">IPA</a>
-      <a class="more" href="#appletv"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-  <div class="card reveal">
-    <h3>LG TV (webOS)</h3>
-    <p><span class="en">Needs the TV’s developer mode.</span><span class="fr">Demande le mode développeur de la TV.</span></p>
-    <div class="actions">
-      <a class="btn" data-asset="webos.*\.ipk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/smart-tv/jinbei-studio-webos.ipk">IPK</a>
-      <a class="more" href="#lg"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-  <div class="card reveal">
-    <h3>Samsung TV (Tizen)</h3>
-    <p><span class="en">The most technical one.</span><span class="fr">La plus technique.</span></p>
-    <div class="actions">
-      <a class="btn" data-asset="tizen.*\.wgt$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/smart-tv/jinbei-studio-tizen.wgt">WGT</a>
-      <a class="more" href="#samsung"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-  <div class="card reveal">
-    <h3>Linux</h3>
-    <p>Flatpak, x64 / arm64.</p>
-    <div class="actions">
-      <a class="btn" data-asset="linux-x64\.flatpak$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-linux-x64.flatpak">x64</a>
-      <a class="btn ghost" data-asset="linux-arm64\.flatpak$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-linux-arm64.flatpak">arm64</a>
-      <a class="more" href="#linux"><span class="en">How to install</span><span class="fr">Comment installer</span></a>
-    </div>
-  </div>
-</div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <h2><span class="en">Install it in a few steps.</span><span class="fr">Installez-la en quelques étapes.</span></h2>
-    <p class="sub"><span class="en">Open your device below.</span><span class="fr">Ouvrez votre appareil ci-dessous.</span></p>
-    <details class="acc" id="mac">
-  <summary>Mac</summary>
   <div class="body"><ol class="en">
     <li>Download the file for your Mac: <b>M1 +</b> if your Mac has an M chip, otherwise <b>Intel</b>. (The first menu at the top left → About This Mac tells you.)</li>
     <li>Open the downloaded <code>.zip</code>, then drag <b>Jinbei Studio</b> into your <b>Applications</b> folder.</li>
-    <li>The first time, <b>right-click the app → Open → Open</b>. macOS warns about it because the app is not from the App Store; this is expected.</li>
-    <li>If it still refuses: System Settings → Privacy &amp; Security → scroll down → <b>Open Anyway</b>.</li>
+    <li>Open it once: macOS refuses, because the app is not from the App Store. Click <b>Done</b>.</li>
+    <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only do this once.</li>
   </ol><ol class="fr">
     <li>Téléchargez le fichier de votre Mac : <b>M1 +</b> si votre Mac a une puce M, sinon <b>Intel</b>. (Le premier menu en haut à gauche → À propos de ce Mac l’indique.)</li>
     <li>Ouvrez le fichier <code>.zip</code>, puis glissez <b>Jinbei Studio</b> dans votre dossier <b>Applications</b>.</li>
-    <li>La première fois, faites <b>clic droit sur l’app → Ouvrir → Ouvrir</b>. macOS affiche un avertissement car l’app ne vient pas de l’App Store ; c’est normal.</li>
-    <li>Si c’est encore refusé : Réglages Système → Confidentialité et sécurité → en bas → <b>Ouvrir quand même</b>.</li>
+    <li>Ouvrez-la une fois : macOS refuse, car l’app ne vient pas de l’App Store. Cliquez sur <b>Terminé</b>.</li>
+    <li>Ouvrez <b>Réglages Système → Confidentialité et sécurité</b>, descendez et cliquez sur <b>Ouvrir quand même</b>. À faire une seule fois.</li>
   </ol></div>
-</details>
-
-<details class="acc" id="windows">
-  <summary>Windows</summary>
+</article>
+<article class="dev-panel" id="windows">
+  <div class="dev-head">
+    <div><h3>Windows</h3><p><span class="en">Windows 10 and 11.</span><span class="fr">Windows 10 et 11.</span></p></div>
+    <div class="actions">
+      <a class="btn" data-asset="win-x64\.exe$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-win-x64.exe"><span class="en">Download</span><span class="fr">Télécharger</span></a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>Download the installer and open it.</li>
     <li>If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b>. The app is not signed by Microsoft; this is expected.</li>
@@ -450,10 +249,14 @@
     <li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <b>Informations complémentaires → Exécuter quand même</b>. L’app n’est pas signée par Microsoft ; c’est normal.</li>
     <li>Suivez l’installation, puis ouvrez <b>Jinbei Studio</b> depuis le menu Démarrer.</li>
   </ol></div>
-</details>
-
-<details class="acc" id="firetv">
-  <summary>Fire TV Stick</summary>
+</article>
+<article class="dev-panel" id="firetv">
+  <div class="dev-head">
+    <div><h3>Fire TV Stick</h3><p><span class="en">Amazon Fire TV Stick and Fire TV.</span><span class="fr">Amazon Fire TV Stick et Fire TV.</span></p></div>
+    <div class="actions">
+      <a class="btn" data-asset="android-armeabi-v7a\.apk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-android-armeabi-v7a.apk"><span class="en">Download</span><span class="fr">Télécharger</span></a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>On the Fire TV, install the free <b>Downloader</b> app (search for it in the Appstore).</li>
     <li>Go to <b>Settings → My Fire TV → Developer options</b> and turn on <b>Install unknown apps</b> for <b>Downloader</b>. (If you don’t see Developer options: Settings → My Fire TV → About, then press OK on the device name seven times.)</li>
@@ -468,10 +271,15 @@
     <li>Une fois le téléchargement terminé, choisissez <b>Installer</b>, puis <b>Ouvrir</b>.</li>
   </ol>
   <div class="note fr">Vous ne savez pas quelle Fire TV vous avez ? Prenez le fichier <code>armeabi-v7a</code> : il fonctionne sur toutes les Fire TV Stick.</div></div>
-</details>
-
-<details class="acc" id="android">
-  <summary>Android (phone, tablet, Android TV)</summary>
+</article>
+<article class="dev-panel" id="android">
+  <div class="dev-head">
+    <div><h3>Android</h3><p><span class="en">Phones and tablets: 64-bit. Android TV and TV boxes: 32-bit.</span><span class="fr">Téléphones et tablettes : 64 bits. Android TV et box TV : 32 bits.</span></p></div>
+    <div class="actions">
+      <a class="btn" data-asset="android-arm64-v8a\.apk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-android-arm64-v8a.apk"><span class="en">64-bit</span><span class="fr">64 bits</span></a>
+      <a class="btn ghost" data-asset="android-armeabi-v7a\.apk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-android-armeabi-v7a.apk"><span class="en">32-bit</span><span class="fr">32 bits</span></a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>On a phone or tablet, download the <b>64-bit</b> file (<code>arm64-v8a.apk</code>): it suits almost every phone and tablet made in the last years.</li>
     <li>Open it. Android asks to allow installs from your browser or file manager: accept, then <b>Install</b>.</li>
@@ -486,10 +294,14 @@
     <li>Sur Android TV, Google TV ou une box TV (Xiaomi Mi Box, Nvidia Shield…), installez <b>Downloader</b> et suivez les étapes de la Fire TV ci-dessus : elles utilisent le fichier <b>32 bits</b> (<code>armeabi-v7a.apk</code>).</li>
   </ol>
   <div class="note fr">« Application non installée » ? Essayez l’autre fichier : la plupart des TV et box TV n’acceptent que le 32 bits, même avec une puce 64 bits, et certains téléphones récents seulement le 64 bits.</div></div>
-</details>
-
-<details class="acc" id="appletv">
-  <summary>Apple TV</summary>
+</article>
+<article class="dev-panel" id="appletv">
+  <div class="dev-head">
+    <div><h3>Apple TV</h3><p><span class="en">New, still being tested. Needs a computer on the same network.</span><span class="fr">Nouveau, encore en test. Demande un ordinateur sur le même réseau.</span></p></div>
+    <div class="actions">
+      <a class="btn" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/apple/jinbei-studio-tvos.ipa"><span class="en">Download</span><span class="fr">Télécharger</span></a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>You need an Apple TV with <b>tvOS 17.4 or later</b>, a computer on the same network (a Mac with macOS 15 or later, or Windows 10 or 11), and an Apple ID. Preferably <a href="https://account.apple.com/account" target="_blank" rel="noopener">create one just for this</a> rather than using your own.</li>
     <li>On the computer, download <a href="https://github.com/bitxeno/atvloadly/releases/latest" target="_blank" rel="noopener"><b>atvloadly</b></a> (<code>.dmg</code> on a Mac, <code>amd64-setup.exe</code> on most Windows PCs), install it, open it and go to its page.</li>
@@ -510,10 +322,14 @@
     <li>Ouvrez <b>Jinbei Studio</b> sur l’Apple TV.</li>
   </ol>
   <div class="note fr">Avec un identifiant Apple gratuit, l’app fonctionne par périodes de 7 jours. atvloadly la renouvelle et installe les mises à jour tout seul, tant que l’ordinateur est allumé, sur le même réseau. Si l’app ne s’ouvre plus, ouvrez atvloadly et cliquez sur <b>Renouveler</b> : rien n’est perdu. Après une mise à jour de tvOS, associez de nouveau l’Apple TV.</div></div>
-</details>
-
-<details class="acc" id="lg">
-  <summary>LG TV (webOS)</summary>
+</article>
+<article class="dev-panel" id="lg">
+  <div class="dev-head">
+    <div><h3>LG TV (webOS)</h3><p><span class="en">Needs the TV’s developer mode.</span><span class="fr">Demande le mode développeur de la TV.</span></p></div>
+    <div class="actions">
+      <a class="btn" data-asset="webos.*\.ipk$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/smart-tv/jinbei-studio-webos.ipk"><span class="en">Download</span><span class="fr">Télécharger</span></a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>On the TV, open the LG Content Store, install <b>Developer Mode</b>, and sign in with a free LG developer account (<a href="https://webostv.developer.lge.com/" target="_blank" rel="noopener">webostv.developer.lge.com</a>).</li>
     <li>In the <b>Developer Mode</b> app turn on <b>Dev Mode Status</b> and <b>Key Server</b>. The TV restarts. Note the TV’s IP address shown there.</li>
@@ -530,10 +346,14 @@
     <li>Ouvrez <b>Jinbei Studio</b> depuis la liste des apps de la TV.</li>
   </ol>
   <div class="note fr">La session développeur expire au bout d’un moment : ouvrez l’app Developer Mode sur la TV et prolongez-la quand elle le demande. Les apps installées restent.</div></div>
-</details>
-
-<details class="acc" id="samsung">
-  <summary>Samsung TV (Tizen)</summary>
+</article>
+<article class="dev-panel" id="samsung">
+  <div class="dev-head">
+    <div><h3>Samsung TV (Tizen)</h3><p><span class="en">The most technical one.</span><span class="fr">La plus technique.</span></p></div>
+    <div class="actions">
+      <a class="btn" data-asset="tizen.*\.wgt$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/download/smart-tv/jinbei-studio-tizen.wgt"><span class="en">Download</span><span class="fr">Télécharger</span></a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>On the TV: Apps → press <b>1 2 3 4 5</b> → turn on <b>Developer mode</b> and enter your computer’s IP address. Restart the TV.</li>
     <li>On a computer, install <b>Tizen Studio</b> (<a href="https://developer.tizen.org/development/tizen-studio/download" target="_blank" rel="noopener">developer.tizen.org</a>) with the <b>TV Extensions</b>.</li>
@@ -548,10 +368,15 @@
     <li>Resignez et installez le fichier <code>.wgt</code> téléchargé avec votre certificat (Tizen Studio : <b>Tools → Package Manager</b>, ou la commande <code>tizen install</code>).</li>
   </ol>
   <div class="note fr">C’est la méthode la plus longue. Demandez de l’aide à Julien si vous bloquez.</div></div>
-</details>
-
-<details class="acc" id="linux">
-  <summary>Linux</summary>
+</article>
+<article class="dev-panel" id="linux">
+  <div class="dev-head">
+    <div><h3>Linux</h3><p>Flatpak, x64 / arm64.</p></div>
+    <div class="actions">
+      <a class="btn" data-asset="linux-x64\.flatpak$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-linux-x64.flatpak">x64</a>
+      <a class="btn ghost" data-asset="linux-arm64\.flatpak$" href="https://github.com/JinbeiStudio/jinbeistudio-tv/releases/latest/download/jinbei-studio-linux-arm64.flatpak">arm64</a>
+    </div>
+  </div>
   <div class="body"><ol class="en">
     <li>Download the <code>.flatpak</code> file for your processor.</li>
     <li>In a terminal: <code>flatpak install --user ./jinbei-studio-linux-x64.flatpak</code> (use the name of the file you downloaded).</li>
@@ -561,54 +386,19 @@
     <li>Dans un terminal : <code>flatpak install --user ./jinbei-studio-linux-x64.flatpak</code> (avec le nom du fichier téléchargé).</li>
     <li>Lancez-la depuis le menu des applications.</li>
   </ol></div>
-</details>
+</article>
   </div>
 </section>
 
 <section id="use">
   <div class="wrap">
-    <h2 class="reveal"><span class="en">Getting started.</span><span class="fr">Premiers pas.</span></h2>
-    <p class="sub reveal"><span class="en">Six steps, then it’s yours.</span><span class="fr">Six étapes, et c’est à vous.</span></p>
+    <h2 class="reveal"><span class="en">Three steps, and it’s yours.</span><span class="fr">Trois étapes, et c’est à vous.</span></h2>
+    <div class="go">
+      <div class="gc blue reveal"><h3><span class="en">Sign in.</span><span class="fr">Connectez-vous.</span></h3><p><span class="en">Type the address Julien gave you, choose your name, then enter your PIN.</span><span class="fr">Saisissez l’adresse donnée par Julien, choisissez votre nom, puis entrez votre code PIN.</span></p><div class="n">1</div></div>
+      <div class="gc dark reveal"><h3><span class="en">Press Play.</span><span class="fr">Appuyez sur Lecture.</span></h3><p><span class="en">Choose a film or an episode. Continue watching brings you back where you stopped.</span><span class="fr">Choisissez un film ou un épisode. « Continuer » vous ramène là où vous étiez.</span></p><div class="n">2</div></div>
+      <div class="gc  reveal"><h3><span class="en">Find your way.</span><span class="fr">Repérez-vous.</span></h3><p><span class="en">Left opens the menu. Back goes back. In the player, the buttons change audio and subtitles.</span><span class="fr">Gauche ouvre le menu. Retour revient en arrière. Dans le lecteur, les boutons changent l’audio et les sous-titres.</span></p><div class="n">3</div></div>
+    </div>
   </div>
-  <div class="gal reveal" id="gal">
-      <div class="gc blue">
-        <small><span class="en">Step 1</span><span class="fr">Étape 1</span></small>
-        <h3><span class="en">Add your profile.</span><span class="fr">Ajoutez votre profil.</span></h3>
-        <p><span class="en">Open the app and type the profile address Julien gave you, then Connect.</span><span class="fr">Ouvrez l’app et saisissez l’adresse de profil donnée par Julien, puis Se connecter.</span></p>
-        <div class="n">1</div>
-      </div>
-      <div class="gc ">
-        <small><span class="en">Step 2</span><span class="fr">Étape 2</span></small>
-        <h3><span class="en">Sign in.</span><span class="fr">Connectez-vous.</span></h3>
-        <p><span class="en">Choose your name and enter the PIN or password you were given.</span><span class="fr">Choisissez votre nom et saisissez le code PIN ou le mot de passe reçu.</span></p>
-        <div class="n">2</div>
-      </div>
-      <div class="gc dark">
-        <small><span class="en">Step 3</span><span class="fr">Étape 3</span></small>
-        <h3><span class="en">Find something to watch.</span><span class="fr">Trouvez quoi regarder.</span></h3>
-        <p><span class="en">The rows follow what’s popular. Continue Watching brings you back where you stopped.</span><span class="fr">Les rangées suivent ce qui est populaire. Continuer vous ramène là où vous étiez.</span></p>
-        <div class="n">3</div>
-      </div>
-      <div class="gc ">
-        <small><span class="en">Step 4</span><span class="fr">Étape 4</span></small>
-        <h3><span class="en">Press Play.</span><span class="fr">Appuyez sur Lecture.</span></h3>
-        <p><span class="en">Choose a film or a series. For a series, pick the season and the episode first.</span><span class="fr">Choisissez un film ou une série. Pour une série, choisissez d’abord la saison et l’épisode.</span></p>
-        <div class="n">4</div>
-      </div>
-      <div class="gc dark">
-        <small><span class="en">Step 5</span><span class="fr">Étape 5</span></small>
-        <h3><span class="en">Your languages.</span><span class="fr">Vos langues.</span></h3>
-        <p><span class="en">In the player, the menus change the subtitles and the audio language. Back leaves the player.</span><span class="fr">Dans le lecteur, les menus changent les sous-titres et la langue audio. Retour quitte le lecteur.</span></p>
-        <div class="n">5</div>
-      </div>
-      <div class="gc ">
-        <small><span class="en">Step 6</span><span class="fr">Étape 6</span></small>
-        <h3><span class="en">Remote or touch.</span><span class="fr">Télécommande ou toucher.</span></h3>
-        <p><span class="en">TV remote: arrows move, OK chooses, Back goes back. Mouse or phone: click or tap.</span><span class="fr">Télécommande de TV : les flèches déplacent, OK choisit, Retour revient. Souris ou téléphone : cliquez ou touchez.</span></p>
-        <div class="n">6</div>
-      </div>
-  </div>
-  <div class="gal-nav"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
 </section>
 
 <footer>
@@ -627,16 +417,15 @@
     function set(lang) {
       root.setAttribute('data-lang', lang);
       root.lang = lang;
+      document.querySelectorAll('[data-shot]').forEach(function (i) {
+        var src = 'img/' + i.dataset.shot + '-' + lang + '.jpg';
+        if (i.getAttribute('src') !== src) i.src = src;
+      });
       document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
       try { localStorage.setItem('lang', lang); } catch (e) {}
     }
     set(saved || 'fr');
     document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.set); }; });
-    // A link from the install steps opens its section.
-    function open() { var d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
-    window.addEventListener('hashchange', open);
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { var d = document.querySelector(a.getAttribute('href')); if (d && d.tagName === 'DETAILS') d.open = true; }); });
-    if (location.hash) try { open(); } catch (e) {}
   })();
 
   // Each button takes the newest release that really holds its file: a release's builds arrive over minutes, or hours for the Mac.
@@ -663,12 +452,47 @@
     items.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(e); });
   })();
 
-  // The steps row: the arrows move it one card.
+  // The hero's TV stands up, and the tour's screen changes, with the scroll.
   (function () {
-    var g = document.getElementById('gal');
-    function by(d) { g.scrollBy({ left: d * (g.querySelector('.gc').offsetWidth + 18), behavior: 'smooth' }); }
-    document.getElementById('prev').onclick = function () { by(-1); };
-    document.getElementById('next').onclick = function () { by(1); };
+    var hero = document.getElementById('tv'), tour = document.getElementById('tour'), at = 0, asked = false;
+    var sets = ['.says > div', '.tv img', '.steps i'].map(function (q) { return tour.querySelectorAll(q); });
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    function draw() {
+      asked = false;
+      var h = window.innerHeight, top = hero.offsetTop + hero.parentElement.offsetTop;
+      var up = clamp((h * 0.25 + window.scrollY) / Math.max(1, top - h * 0.12));
+      hero.style.setProperty('--up', up.toFixed(3));
+      // The menu opens once the TV stands, and rests when it is out of sight.
+      hero.classList.toggle('up', up > 0.8 && hero.getBoundingClientRect().bottom > 0);
+      var r = tour.getBoundingClientRect(), n = sets[0].length;
+      var now = Math.min(n - 1, Math.floor(clamp(-r.top / (r.height - h)) * n));
+      if (now === at) return;
+      at = now;
+      sets.forEach(function (set) { set.forEach(function (e, i) { e.classList.toggle('on', i === now); }); });
+    }
+    function ask() { if (!asked) { asked = true; requestAnimationFrame(draw); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    draw();
+  })();
+
+  // One device at a time: the one in the address, else this one.
+  (function () {
+    var tabs = document.querySelectorAll('.picker a'), ua = navigator.userAgent;
+    function pick(id) {
+      tabs.forEach(function (t) {
+        var on = t.dataset.dev === id;
+        t.classList.toggle('on', on);
+        if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+        document.getElementById(t.dataset.dev).classList.toggle('on', on);
+      });
+    }
+    function known(id) { return [].some.call(tabs, function (t) { return t.dataset.dev === id; }); }
+    function fromHash() { var id = location.hash.slice(1); if (known(id)) pick(id); return known(id); }
+    tabs.forEach(function (t) { t.onclick = function (e) { e.preventDefault(); pick(t.dataset.dev); history.replaceState(null, '', '#' + t.dataset.dev); }; });
+    window.addEventListener('hashchange', fromHash);
+    if (fromHash()) document.getElementById(location.hash.slice(1)).scrollIntoView();
+    else pick(/AFT|Silk/.test(ua) ? 'firetv' : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'windows' : /Linux/.test(ua) ? 'linux' : 'mac');
   })();
 </script>
 </body>
