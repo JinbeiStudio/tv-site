@@ -177,7 +177,7 @@
   .first { margin: 44px auto 0; text-align: center; font-size: 15px; color: var(--mute); }
 
   /* What the player plays, as type: the formats light up one after another. */
-  #formats { background: #000; color: #f5f5f7; text-align: center; border-top: 1px solid #1d1d1f; }
+  #formats { background: #000; color: #f5f5f7; text-align: center; }
   .wall-of { margin: 48px 0 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.42em; font-size: clamp(40px, 9.4vw, 108px); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
   .wall-of span { white-space: nowrap; padding: 0 0.05em 0.06em; color: transparent; background: linear-gradient(100deg, #64d2ff, #0a84ff 35%, #bf5af2 70%, #ff6482); -webkit-background-clip: text; background-clip: text; opacity: 0.16; filter: grayscale(1); transform: scale(0.97); transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 180ms); }
   .wall-of .has { opacity: 1; filter: none; transform: none; }
@@ -251,15 +251,6 @@
   </div>
   <div class="steps"><button type="button" class="on" aria-label="Choisi pour vous"></button><button type="button" aria-label="Un film"></button><button type="button" aria-label="Calendrier"></button></div>
 </section>
-
-<section id="formats">
-  <div class="wrap">
-    <h2 class="reveal"><span class="en">Cinema quality. At home.</span><span class="fr">La qualité cinéma. Chez vous.</span></h2>
-    <p class="wall-of"><span>4K</span> <span>Dolby Vision</span> <span>HDR10+</span> <span>HDR10</span> <span>HLG</span> <span>Dolby Atmos</span> <span>Dolby TrueHD</span> <span>DTS-HD</span></p>
-    <p class="lead-of"><span class="en">The picture and sound of the cinema, straight from the app.</span><span class="fr">L’image et le son du cinéma, directement dans l’application.</span></p>
-    <p class="fine"><span class="en">Depends on the film, your device, your TV and your speakers.</span><span class="fr">Selon le film, votre appareil, votre TV et vos enceintes.</span></p>
-  </div>
-</section></section>
 
 <section id="features">
   <div class="wrap">
@@ -471,6 +462,15 @@
       <button type="button"><strong><span class="en">Pick up where you left off.</span><span class="fr">Reprenez où vous étiez.</span></strong><span class="en">Every film and episode waits for you, on all your screens.</span><span class="fr">Chaque film, chaque épisode vous attend, sur tous vos écrans.</span></button>
     </div>
     <p class="first"><span class="en">First time? Type the address Julien gave you, choose your name, then enter your PIN.</span><span class="fr">Première fois ? Saisissez l’adresse donnée par Julien, choisissez votre nom, puis entrez votre code PIN.</span></p>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <h2 class="reveal"><span class="en">Cinema quality. At home.</span><span class="fr">La qualité cinéma. Chez vous.</span></h2>
+    <p class="wall-of"><span>4K</span> <span>Dolby Vision</span> <span>HDR10+</span> <span>HDR10</span> <span>HLG</span> <span>Dolby Atmos</span> <span>Dolby TrueHD</span> <span>DTS-HD</span></p>
+    <p class="lead-of"><span class="en">The picture and sound of the cinema, straight from the app.</span><span class="fr">L’image et le son du cinéma, directement dans l’application.</span></p>
+    <p class="fine"><span class="en">Depends on the film, your device, your TV and your speakers.</span><span class="fr">Selon le film, votre appareil, votre TV et vos enceintes.</span></p>
   </div>
 </section>
 
